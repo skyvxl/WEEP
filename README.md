@@ -275,7 +275,7 @@ tarball (or `tools/linux/install-desktop.sh path/to/weep` from a checkout) insta
 logo for the current user, `--uninstall` removes it; the action "Install Desktop Entry"
 (`weep/install-desktop-entry`) does the same from a running WEEP.
 
-On Windows a release build is a GUI program with its icon and version resource
+On Windows WEEP is a GUI program in both debug and release builds. It has an icon and version resource
 (`crates/weep/build.rs`) and a static C runtime (`.cargo/config.toml`), so it needs no
 Visual C++ Redistributable; started from a terminal it still prints `--help` and its
 diagnostics there.

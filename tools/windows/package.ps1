@@ -44,7 +44,7 @@ try {
     $bytes = [IO.File]::ReadAllBytes($exe)
     $pe = [BitConverter]::ToInt32($bytes, 0x3C)
     $subsystem = [BitConverter]::ToUInt16($bytes, $pe + 24 + 68)
-    if ($subsystem -ne 2) { throw "weep.exe is subsystem $subsystem, not GUI (2): was it a debug build?" }
+    if ($subsystem -ne 2) { throw "Expected GUI subsystem (2) for weep.exe, got $subsystem." }
     $text = [Text.Encoding]::ASCII.GetString($bytes)
     $crt = [regex]::Matches($text, '(?i)\b(vcruntime\d+(_1)?|msvcp\d+)\.dll') | ForEach-Object Value | Sort-Object -Unique
     if ($crt) { throw "weep.exe imports $($crt -join ', '): the static CRT flag did not apply (is RUSTFLAGS set?)" }
